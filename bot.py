@@ -1,11 +1,12 @@
+import os
 import asyncio
 import string
 import secrets
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import CommandStart, Command
 
-# Убедитесь, что здесь ваш токен
-TOKEN = "9040402468:AAGPNDI3nJAyts264yaQ526FX9bNxyh2kU0"
+# Токен берется из переменных окружения Railway
+TOKEN = os.getenv("BOT_TOKEN")
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
@@ -57,5 +58,6 @@ async def length_handler(message: types.Message):
 async def main():
     print("Бот-генератор паролей запущен...")
     await dp.start_polling(bot)
+
 if __name__ == "__main__":
     asyncio.run(main())
